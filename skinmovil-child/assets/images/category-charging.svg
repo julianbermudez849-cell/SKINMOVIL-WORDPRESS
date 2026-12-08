@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-labelledby="title description">
+  <title id="title">Ilustración conceptual de cargador y cable</title>
+  <desc id="description">Cargador de pared y cable genéricos sin especificaciones técnicas comerciales.</desc>
+  <defs>
+    <linearGradient id="charger" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F9FAFB"/><stop offset="1" stop-color="#AFBAC4"/></linearGradient>
+    <linearGradient id="cable" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#788B9B"/><stop offset="1" stop-color="#C4D0DA"/></linearGradient>
+    <filter id="shadow" x="-.4" y="-.4" width="1.8" height="1.8"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="14"/><feComponentTransfer><feFuncA type="linear" slope=".17"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="363" cy="430" rx="195" ry="26" fill="#1D1D1F" opacity=".08"/>
+  <path d="M401 155c120-73 201-20 174 70-22 74-139 70-145 139-5 52 54 68 93 37" fill="none" stroke="url(#cable)" stroke-width="18" stroke-linecap="round"/>
+  <g filter="url(#shadow)" transform="translate(235 120) rotate(-8 110 130)">
+    <rect width="220" height="260" rx="39" fill="url(#charger)" stroke="#A8B3BD" stroke-width="3"/>
+    <rect x="56" y="-24" width="17" height="31" rx="6" fill="#788794"/>
+    <rect x="146" y="-24" width="17" height="31" rx="6" fill="#788794"/>
+    <circle cx="110" cy="127" r="36" fill="#D9E0E6"/>
+    <circle cx="110" cy="127" r="13" fill="#738392"/>
+  </g>
+  <path d="M188 333c-17 45 4 78 39 80" fill="none" stroke="url(#cable)" stroke-width="18" stroke-linecap="round"/>
+  <rect x="218" y="396" width="43" height="25" rx="9" fill="#A8B7C4"/>
+</svg>

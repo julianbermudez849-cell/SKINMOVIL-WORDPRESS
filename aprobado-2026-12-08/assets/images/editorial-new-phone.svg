@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title description">
+  <title id="title">Ilustración conceptual de un celular sin marca</title>
+  <desc id="description">Dispositivo genérico con pantalla abstracta; no representa un modelo comercial.</desc>
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7F9FA"/><stop offset=".4" stop-color="#AAB4BF"/><stop offset=".7" stop-color="#EDF0F3"/><stop offset="1" stop-color="#7D8994"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E9C9A9"/><stop offset=".35" stop-color="#B77E70"/><stop offset=".7" stop-color="#526C84"/><stop offset="1" stop-color="#17283B"/></linearGradient>
+    <filter id="shadow" x="-.5" y="-.4" width="2" height="2"><feGaussianBlur in="SourceAlpha" stdDeviation="24"/><feOffset dx="10" dy="22"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="486" cy="620" rx="240" ry="34" fill="#1D1D1F" opacity=".1"/>
+  <circle cx="497" cy="350" r="260" fill="#FFFFFF" opacity=".44"/>
+  <g filter="url(#shadow)" transform="translate(314 64) rotate(10 166 280)">
+    <rect width="332" height="560" rx="54" fill="url(#body)"/>
+    <rect x="10" y="10" width="312" height="540" rx="47" fill="#171B20"/>
+    <rect x="21" y="21" width="290" height="518" rx="39" fill="url(#screen)"/>
+    <path d="M21 311c86-111 188-132 290-56v245c0 21-18 39-39 39H60c-21 0-39-18-39-39Z" fill="#253448" opacity=".68"/>
+    <path d="M31 250c91-147 185-195 280-150" fill="none" stroke="#F8EDE3" stroke-opacity=".48" stroke-width="7"/>
+    <path d="M31 351c89-108 176-136 280-85" fill="none" stroke="#D8C6B4" stroke-opacity=".34" stroke-width="5"/>
+    <rect x="116" y="32" width="100" height="15" rx="8" fill="#15191E"/>
+  </g>
+</svg>

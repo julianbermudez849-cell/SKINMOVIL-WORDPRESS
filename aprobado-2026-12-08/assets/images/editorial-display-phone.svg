@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title description">
+  <title id="title">Ilustración conceptual de celulares de exhibición</title>
+  <desc id="description">Dos dispositivos genéricos en una vitrina abstracta; no representan modelos ni condiciones reales.</desc>
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F2F4F6"/><stop offset=".48" stop-color="#8C9AA8"/><stop offset="1" stop-color="#DCE2E8"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9CB8D0"/><stop offset=".48" stop-color="#546C82"/><stop offset="1" stop-color="#1C2936"/></linearGradient>
+    <filter id="shadow" x="-.5" y="-.4" width="2" height="2"><feGaussianBlur in="SourceAlpha" stdDeviation="20"/><feOffset dy="18"/><feComponentTransfer><feFuncA type="linear" slope=".34"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="480" cy="614" rx="302" ry="38" fill="#000000" opacity=".18"/>
+  <path d="M122 513h716l-64 71H188Z" fill="#D4DDE4" opacity=".44"/>
+  <path d="M182 510V176h590v334" fill="none" stroke="#D8E0E7" stroke-opacity=".4" stroke-width="9"/>
+  <g filter="url(#shadow)" transform="translate(265 102) rotate(-8 145 240)">
+    <rect width="290" height="488" rx="48" fill="url(#glass)"/>
+    <rect x="10" y="10" width="270" height="468" rx="41" fill="#151A1F"/>
+    <rect x="20" y="20" width="250" height="448" rx="34" fill="url(#screen)"/>
+    <path d="M20 280c77-104 159-124 250-64v218c0 19-15 34-34 34H54c-19 0-34-15-34-34Z" fill="#132237" opacity=".7"/>
+    <rect x="105" y="31" width="80" height="13" rx="7" fill="#12171C"/>
+  </g>
+  <g transform="translate(555 211) rotate(12 98 165)">
+    <rect width="196" height="332" rx="35" fill="#BBC5CE"/>
+    <rect x="9" y="9" width="178" height="314" rx="29" fill="#F0F3F5"/>
+    <circle cx="45" cy="48" r="18" fill="#536575"/>
+    <circle cx="45" cy="48" r="9" fill="#AFC5D7"/>
+    <circle cx="82" cy="48" r="18" fill="#536575"/>
+    <circle cx="82" cy="48" r="9" fill="#AFC5D7"/>
+    <circle cx="45" cy="86" r="18" fill="#536575"/>
+  </g>
+</svg>

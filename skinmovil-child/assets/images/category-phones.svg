@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-labelledby="title description">
+  <title id="title">Ilustración conceptual de celulares</title>
+  <desc id="description">Dos dispositivos móviles genéricos, sin marca ni modelo.</desc>
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F8FAFC"/><stop offset=".55" stop-color="#9DA8B4"/><stop offset="1" stop-color="#475462"/></linearGradient>
+    <linearGradient id="display" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#BED6E9"/><stop offset=".5" stop-color="#5A83A5"/><stop offset="1" stop-color="#202F45"/></linearGradient>
+    <filter id="shadow" x="-.4" y="-.3" width="1.8" height="1.8"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dy="18"/><feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="360" cy="432" rx="225" ry="36" fill="#1D1D1F" opacity=".09"/>
+  <g filter="url(#shadow)" transform="translate(180 52) rotate(-9 115 190)">
+    <rect width="230" height="385" rx="39" fill="url(#body)"/>
+    <rect x="8" y="8" width="214" height="369" rx="33" fill="#171C22"/>
+    <rect x="16" y="17" width="198" height="351" rx="27" fill="url(#display)"/>
+    <path d="M16 265c59-75 119-104 198-76v152c0 15-12 27-27 27H43c-15 0-27-12-27-27Z" fill="#142338" opacity=".76"/>
+    <path d="M26 179c58-81 120-116 188-102" fill="none" stroke="#F6FAFD" stroke-opacity=".38" stroke-width="5"/>
+    <rect x="83" y="25" width="65" height="10" rx="5" fill="#11161C"/>
+  </g>
+  <g filter="url(#shadow)" transform="translate(380 112) rotate(9 100 170)">
+    <rect width="205" height="340" rx="36" fill="#222A33"/>
+    <rect x="8" y="8" width="189" height="324" rx="30" fill="#F1F4F7"/>
+    <circle cx="42" cy="48" r="17" fill="#303A46"/><circle cx="42" cy="48" r="9" fill="#91AFC9"/>
+    <circle cx="81" cy="48" r="17" fill="#303A46"/><circle cx="81" cy="48" r="9" fill="#91AFC9"/>
+    <circle cx="42" cy="87" r="17" fill="#303A46"/><circle cx="42" cy="87" r="9" fill="#91AFC9"/>
+    <path d="M20 155c62-39 120-32 166 7v140c0 16-13 30-30 30H50c-17 0-30-14-30-30Z" fill="#D7E5F0"/>
+  </g>
+</svg>

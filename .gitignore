@@ -1,0 +1,23 @@
+
+# Credenciales y configuraciones privadas
+.env
+.env.*
+!.env.example
+wp-config.php
+*.pem
+*.key
+
+# Copias de seguridad y archivos pesados
+*.zip
+*.sql
+*.sql.gz
+*.wpress
+*.daf
+*.log
+
+# Dependencias y archivos temporales
+node_modules/
+vendor/
+.DS_Store
+Thumbs.db
+.vscode/
