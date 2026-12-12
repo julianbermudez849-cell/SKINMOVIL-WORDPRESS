@@ -1,0 +1,58 @@
+name: Build SKIN MOVIL child theme
+
+on:
+  push:
+    branches:
+      - desarrollo-estructura
+    paths:
+      - "skinmovil-child/**"
+      - ".github/workflows/build-skinmovil-theme.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate PHP syntax
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: none
+
+      - name: Lint theme PHP files
+        shell: bash
+        run: |
+          set -euo pipefail
+          find skinmovil-child -type f -name '*.php' -print0 | while IFS= read -r -d '' file; do
+            php -l "$file"
+          done
+
+      - name: Validate theme header
+        shell: bash
+        run: |
+          grep -q '^Theme Name: SKIN MÓVIL Child' skinmovil-child/style.css
+          grep -q '^Template: flatsome' skinmovil-child/style.css
+          test -f skinmovil-child/functions.php
+
+      - name: Package installable theme ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          zip -r dist/skinmovil-child.zip skinmovil-child             -x 'skinmovil-child/README.md'
+          unzip -l dist/skinmovil-child.zip
+          test -f dist/skinmovil-child.zip
+
+      - name: Upload theme ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: skinmovil-child-theme
+          path: dist/skinmovil-child.zip
+          if-no-files-found: error
+          retention-days: 7
