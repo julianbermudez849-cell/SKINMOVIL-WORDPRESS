@@ -1,0 +1,245 @@
+
+
+body.sm-woocommerce-account .woocommerce-MyAccount-navigation {
+    margin-bottom: 24px;
+}
+
+body.sm-woocommerce-account .woocommerce-MyAccount-navigation ul {
+    margin: 0;
+    padding: 8px;
+    border: 1px solid var(--sm-border);
+    border-radius: var(--sm-radius-card);
+    background-color: var(--sm-white);
+    list-style: none;
+}
+
+body.sm-woocommerce-account .woocommerce-MyAccount-navigation li + li {
+    border-top: 1px solid var(--sm-border);
+}
+
+body.sm-woocommerce-account .woocommerce-MyAccount-navigation a {
+    display: block;
+    min-height: 44px;
+    padding: 12px 14px;
+    border-radius: var(--sm-radius-small);
+    color: var(--sm-black);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color var(--sm-transition), background-color var(--sm-transition);
+}
+
+body.sm-woocommerce-account .woocommerce-MyAccount-navigation a:hover,
+body.sm-woocommerce-account .woocommerce-MyAccount-navigation .is-active a {
+    color: var(--sm-blue);
+    background-color: var(--sm-light);
+}
+
+body.sm-woocommerce-account .woocommerce-MyAccount-navigation .is-active a {
+    font-weight: 600;
+}
+
+body.sm-woocommerce-account .woocommerce-MyAccount-content {
+    min-width: 0;
+    color: var(--sm-black);
+    line-height: 1.6;
+}
+
+body.sm-woocommerce-account .woocommerce-MyAccount-content h2,
+body.sm-woocommerce-account .woocommerce-MyAccount-content h3 {
+    color: var(--sm-black);
+    font-family: var(--sm-font-sans);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+body.sm-woocommerce-account .woocommerce-MyAccount-content > p:first-child {
+    margin-top: 0;
+}
+
+body.sm-woocommerce-account .woocommerce-MyAccount-content > p:last-child {
+    margin-bottom: 0;
+}
+
+body.sm-woocommerce-account .woocommerce form.woocommerce-form-login,
+body.sm-woocommerce-account .woocommerce form.woocommerce-form-register,
+body.sm-woocommerce-account .woocommerce form.woocommerce-ResetPassword,
+body.sm-woocommerce-account .woocommerce form.woocommerce-EditAccountForm,
+body.sm-woocommerce-account .woocommerce form.edit-address {
+    padding: clamp(18px, 3vw, 28px);
+    border: 1px solid var(--sm-border);
+    border-radius: var(--sm-radius-card);
+    background-color: var(--sm-white);
+}
+
+body.sm-woocommerce-account .woocommerce form .form-row {
+    margin-bottom: 16px;
+}
+
+body.sm-woocommerce-account .woocommerce form .form-row label {
+    margin-bottom: 6px;
+    color: var(--sm-black);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+body.sm-woocommerce-account .woocommerce form .form-row input.input-text,
+body.sm-woocommerce-account .woocommerce form .form-row textarea,
+body.sm-woocommerce-account .woocommerce form .form-row select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid var(--sm-border);
+    border-radius: var(--sm-radius-small);
+    color: var(--sm-black);
+    background-color: var(--sm-white);
+    font-family: var(--sm-font-sans);
+    font-size: 0.9375rem;
+}
+
+body.sm-woocommerce-account .woocommerce form .form-row textarea {
+    min-height: 120px;
+}
+
+body.sm-woocommerce-account .woocommerce form .form-row.woocommerce-invalid input.input-text,
+body.sm-woocommerce-account .woocommerce form .form-row.woocommerce-invalid select,
+body.sm-woocommerce-account .woocommerce form .form-row.woocommerce-invalid textarea {
+    border-color: #A4262C;
+}
+
+body.sm-woocommerce-account .woocommerce form .form-row .required {
+    color: #A4262C;
+}
+
+body.sm-woocommerce-account .woocommerce form.woocommerce-EditAccountForm fieldset {
+    margin: 20px 0;
+    padding: 18px;
+    border: 1px solid var(--sm-border);
+    border-radius: var(--sm-radius-small);
+}
+
+body.sm-woocommerce-account .woocommerce form.woocommerce-EditAccountForm legend {
+    padding: 0 6px;
+    color: var(--sm-black);
+    font-weight: 600;
+}
+
+body.sm-woocommerce-account .woocommerce form .woocommerce-Button,
+body.sm-woocommerce-account .woocommerce .woocommerce-MyAccount-content a.button,
+body.sm-woocommerce-account .woocommerce .woocommerce-orders-table .button {
+    min-height: 44px;
+    padding: 11px 16px;
+    border: 0;
+    border-radius: var(--sm-radius-small);
+    color: var(--sm-white);
+    background-color: var(--sm-blue);
+    font-family: var(--sm-font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-shadow: none;
+}
+
+body.sm-woocommerce-account .woocommerce form .woocommerce-Button:hover,
+body.sm-woocommerce-account .woocommerce .woocommerce-MyAccount-content a.button:hover,
+body.sm-woocommerce-account .woocommerce .woocommerce-orders-table .button:hover {
+    color: var(--sm-white);
+    background-color: #0063C7;
+}
+
+body.sm-woocommerce-account .woocommerce-MyAccount-content .woocommerce-Addresses {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+body.sm-woocommerce-account .woocommerce-MyAccount-content .woocommerce-Address {
+    float: none;
+    width: auto;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--sm-border);
+    border-radius: var(--sm-radius-card);
+    background-color: var(--sm-white);
+}
+
+body.sm-woocommerce-account .woocommerce-MyAccount-content .woocommerce-Address-title h2,
+body.sm-woocommerce-account .woocommerce-MyAccount-content .woocommerce-Address-title h3 {
+    color: var(--sm-black);
+    font-family: var(--sm-font-sans);
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+body.sm-woocommerce-account .woocommerce-MyAccount-content .woocommerce-Address address,
+body.sm-woocommerce-account .woocommerce-customer-details address {
+    padding: 14px;
+    border: 1px solid var(--sm-border);
+    border-radius: var(--sm-radius-small);
+    color: var(--sm-text-muted);
+    font-style: normal;
+    line-height: 1.6;
+}
+
+body.sm-woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table,
+body.sm-woocommerce-account .woocommerce-MyAccount-content .woocommerce-table--order-details {
+    font-variant-numeric: tabular-nums;
+}
+
+body.sm-woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-order-actions {
+    white-space: normal;
+}
+
+body.sm-woocommerce-account .woocommerce-message,
+body.sm-woocommerce-account .woocommerce-info,
+body.sm-woocommerce-account .woocommerce-error {
+    border-radius: var(--sm-radius-small);
+    line-height: 1.55;
+}
+
+body.sm-woocommerce-account .woocommerce a:focus-visible,
+body.sm-woocommerce-account .woocommerce button:focus-visible,
+body.sm-woocommerce-account .woocommerce input:focus-visible,
+body.sm-woocommerce-account .woocommerce select:focus-visible,
+body.sm-woocommerce-account .woocommerce textarea:focus-visible {
+    outline: 3px solid var(--sm-blue);
+    outline-offset: 2px;
+}
+@media (max-width: 767px) {
+
+    body.sm-woocommerce-account #customer_login .u-column1,
+    body.sm-woocommerce-account #customer_login .u-column2 {
+        float: none;
+        width: 100%;
+    }
+
+    body.sm-woocommerce-account .woocommerce-MyAccount-navigation ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 8px;
+    }
+
+    body.sm-woocommerce-account .woocommerce-MyAccount-navigation li,
+    body.sm-woocommerce-account .woocommerce-MyAccount-navigation li + li {
+        flex: 1 1 145px;
+        border: 0;
+    }
+
+    body.sm-woocommerce-account .woocommerce-MyAccount-navigation a {
+        height: 100%;
+        border: 1px solid var(--sm-border);
+    }
+
+    body.sm-woocommerce-account .woocommerce-MyAccount-content .woocommerce-Addresses {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    body.sm-woocommerce-account .woocommerce form.woocommerce-form-login,
+    body.sm-woocommerce-account .woocommerce form.woocommerce-form-register,
+    body.sm-woocommerce-account .woocommerce form.woocommerce-ResetPassword,
+    body.sm-woocommerce-account .woocommerce form.woocommerce-EditAccountForm,
+    body.sm-woocommerce-account .woocommerce form.edit-address {
+        padding: 18px 14px;
+    }}

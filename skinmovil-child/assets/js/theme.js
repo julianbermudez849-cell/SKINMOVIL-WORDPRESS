@@ -38,9 +38,13 @@
         }
     }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', sm_init_reveals);
-    } else {
+    function sm_init_theme() {
         sm_init_reveals();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', sm_init_theme);
+    } else {
+        sm_init_theme();
     }
 }());

@@ -1,0 +1,48 @@
+
+
+/* WooCommerce cart, checkout and account presentation */
+body.sm-woocommerce-cart,
+body.sm-woocommerce-checkout,
+body.sm-woocommerce-account {
+    color: var(--sm-black);
+    font-family: var(--sm-font-sans);
+}
+
+body.sm-woocommerce-cart .woocommerce table.shop_table,
+body.sm-woocommerce-checkout .woocommerce table.shop_table,
+body.sm-woocommerce-account .woocommerce table.shop_table {
+    border: 1px solid var(--sm-border);
+    border-radius: var(--sm-radius-card);
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: var(--sm-white);
+}
+
+body.sm-woocommerce-cart .woocommerce table.shop_table th,
+body.sm-woocommerce-checkout .woocommerce table.shop_table th,
+body.sm-woocommerce-account .woocommerce table.shop_table th {
+    color: var(--sm-black);
+    font-weight: 600;
+}
+
+body.sm-woocommerce-cart .woocommerce table.shop_table td,
+body.sm-woocommerce-cart .woocommerce table.shop_table th,
+body.sm-woocommerce-checkout .woocommerce table.shop_table td,
+body.sm-woocommerce-checkout .woocommerce table.shop_table th,
+body.sm-woocommerce-account .woocommerce table.shop_table td,
+body.sm-woocommerce-account .woocommerce table.shop_table th {
+    padding: 14px 16px;
+    border-color: var(--sm-border);
+}
+@media (max-width: 767px) {
+
+    body.sm-woocommerce-cart .cart-collaterals .cart_totals,
+    body.sm-woocommerce-checkout #order_review,
+    body.sm-woocommerce-account .woocommerce-MyAccount-navigation,
+    body.sm-woocommerce-account .woocommerce-MyAccount-content {
+        float: none;
+        width: 100%;
+    }
+}
+@media (max-width: 600px) {
+}

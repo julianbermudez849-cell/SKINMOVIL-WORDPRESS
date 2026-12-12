@@ -1,0 +1,92 @@
+.sm-homepage-admin-page .sm-homepage-admin-card {
+    margin: 16px 0;
+    border: 1px solid #c3c4c7;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.sm-homepage-admin-page .sm-homepage-admin-card > summary {
+    padding: 14px 16px;
+    color: #1d2327;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sm-homepage-admin-page .sm-homepage-admin-card > summary:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}
+
+.sm-homepage-admin-page .sm-homepage-admin-group > summary {
+    font-size: 16px;
+}
+
+.sm-homepage-admin-page .sm-homepage-admin-card[open] > summary {
+    border-bottom: 1px solid #dcdcde;
+}
+
+.sm-homepage-admin-page .sm-homepage-admin-group > .sm-homepage-admin-card {
+    margin: 12px 16px;
+    border-color: #dcdcde;
+}
+
+.sm-homepage-admin-page .sm-homepage-admin-group > .sm-homepage-admin-card > summary {
+    padding: 12px 14px;
+    font-size: 14px;
+}
+
+.sm-homepage-admin-page .sm-homepage-admin-card__content {
+    padding: 0 16px 12px;
+}
+
+.sm-homepage-admin-page .sm-homepage-admin-card__content .form-table th {
+    width: 240px;
+    padding-left: 0;
+}
+
+.sm-homepage-admin-page .sm-homepage-admin-card__content .form-table td {
+    padding-right: 0;
+}
+
+.sm-homepage-admin-page .sm-homepage-media-control {
+    max-width: 420px;
+}
+
+.sm-homepage-admin-page .sm-homepage-image-preview {
+    display: block;
+    width: auto;
+    max-width: 220px;
+    max-height: 150px;
+    object-fit: contain;
+    object-position: center;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    background: #f6f7f7;
+}
+
+.sm-homepage-admin-page .sm-homepage-image-preview-label {
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.sm-homepage-admin-page .sm-homepage-admin-subsection th h3 {
+    margin: 8px 0 0;
+    font-size: 14px;
+}
+
+@media screen and (max-width: 782px) {
+    .sm-homepage-admin-page .sm-homepage-admin-group > .sm-homepage-admin-card {
+        margin-right: 10px;
+        margin-left: 10px;
+    }
+
+    .sm-homepage-admin-page .sm-homepage-admin-card__content .form-table th {
+        width: auto;
+        padding-left: 10px;
+    }
+
+    .sm-homepage-admin-page .sm-homepage-admin-card__content .form-table td {
+        padding-right: 10px;
+    }
+}

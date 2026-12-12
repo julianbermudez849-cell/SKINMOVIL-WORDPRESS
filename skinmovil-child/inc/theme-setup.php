@@ -6,6 +6,8 @@ if (!defined('ABSPATH')) {
 
 function sm_theme_setup()
 {
+    add_theme_support('title-tag');
+
     load_child_theme_textdomain(
         'skinmovil-child',
         get_stylesheet_directory() . '/languages'
