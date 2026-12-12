@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
 function sm_homepage_defaults()
 {
     return array(
-        'display_mode' => 'auto',
+        'display_mode' => 'panel',
         'seo_title' => 'SKIN MÓVIL | Celulares y accesorios',
         'seo_description' => 'Explora celulares y accesorios en SKIN MÓVIL. Consulta el catálogo y la información disponible de cada producto.',
         'notice_enabled' => 0,
