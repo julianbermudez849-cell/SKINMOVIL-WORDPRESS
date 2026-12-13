@@ -948,3 +948,97 @@
         gap: 13px 20px;
     }
 }
+
+
+/* SKIN MÓVIL — Hero principal: banner completo sobre lienzo blanco */
+.sm-home-hero {
+    position: relative;
+    overflow: visible;
+    width: 100%;
+    color: #1D1D1F;
+    background: #FFFFFF;
+}
+
+.sm-home-hero__inner {
+    display: flex;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    margin: 0;
+    padding: 0 0 34px;
+}
+
+.sm-visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+.sm-home-hero__art {
+    display: block;
+    width: 100%;
+    max-width: 1600px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.sm-home-hero__art img,
+.sm-home-hero__art .sm-home-hero__image {
+    display: block;
+    width: 100%;
+    max-width: 1600px;
+    max-height: none;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    filter: none;
+}
+
+.sm-home-hero__buttons {
+    display: flex;
+    width: auto;
+    max-width: calc(100% - 32px);
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    margin: 24px auto 0;
+    padding: 0;
+}
+
+.sm-home-hero .sm-home-text-link {
+    color: #1D1D1F;
+}
+
+@media (max-width: 600px) {
+    .sm-home-hero__inner {
+        padding-bottom: 26px;
+    }
+
+    .sm-home-hero__buttons {
+        width: calc(100% - 32px);
+        margin-top: 18px;
+        gap: 12px 16px;
+    }
+}
