@@ -1,33 +1,6 @@
 (function(){
 function normalizeText(v){return String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');}
-var models={
-      Apple:[
-        ['iPhone 8',138.4,67.3,7.3,'single'],['iPhone 8 Plus',158.4,78.1,7.5,'dual-vertical'],['iPhone X',143.6,70.9,7.7,'dual-vertical'],['iPhone XR',150.9,75.7,8.3,'single'],['iPhone XS',143.6,70.9,7.7,'dual-vertical'],['iPhone XS Max',157.5,77.4,7.7,'dual-vertical'],
-        ['iPhone 11',150.9,75.7,8.3,'dual-diag'],['iPhone 11 Pro',144,71.4,8.1,'triple14'],['iPhone 11 Pro Max',158,77.8,8.1,'triple14'],
-        ['iPhone 12 mini',131.5,64.2,7.4,'dual-diag'],['iPhone 12',146.7,71.5,7.4,'dual-diag'],['iPhone 12 Pro',146.7,71.5,7.4,'triple14'],['iPhone 12 Pro Max',160.8,78.1,7.4,'triple14'],
-        ['iPhone 13 mini',131.5,64.2,7.65,'dual-diag'],['iPhone 13',146.7,71.5,7.65,'dual-diag'],['iPhone 13 Pro',146.7,71.5,7.65,'triple14'],['iPhone 13 Pro Max',160.8,78.1,7.65,'triple14'],
-        ['iPhone 14',146.7,71.5,7.8,'dual-diag'],['iPhone 14 Plus',160.8,78.1,7.8,'dual-diag'],['iPhone 14 Pro',147.46,71.45,7.85,'triple14'],['iPhone 14 Pro Max',160.7,77.6,7.85,'triple14'],
-        ['iPhone 15',147.6,71.6,7.8,'dual-diag'],['iPhone 15 Plus',160.9,77.8,7.8,'dual-diag'],['iPhone 15 Pro',146.6,70.6,8.25,'triple14'],['iPhone 15 Pro Max',159.9,76.7,8.25,'triple14'],
-        ['iPhone 16',147.6,71.6,7.8,'dual-vertical'],['iPhone 16 Plus',160.9,77.8,7.8,'dual-vertical'],['iPhone 16 Pro',149.6,71.5,8.25,'triple14'],['iPhone 16 Pro Max',163,77.6,8.25,'triple14'],['iPhone 16e',146.7,71.5,7.8,'single'],
-        ['iPhone 17',149.6,71.5,8,'dual-vertical'],['iPhone 17 Pro',150,71.9,8.75,'plateau'],['iPhone 17 Pro Max',163.4,78,8.75,'plateau'],['iPhone Air',156.2,74.7,5.6,'air-single'],['iPhone 17e',146.7,71.5,7.8,'single']
-      ],
-      Samsung:[
-        ['Galaxy S23',146.3,70.9,7.6,'samsung'],['Galaxy S23+',157.8,76.2,7.6,'samsung'],['Galaxy S23 Ultra',163.4,78.1,8.9,'samsung-ultra'],
-        ['Galaxy S24',147,70.6,7.6,'samsung'],['Galaxy S24+',158.5,75.9,7.7,'samsung'],['Galaxy S24 Ultra',162.3,79,8.6,'samsung-ultra'],
-        ['Galaxy S25',146.9,70.5,7.2,'samsung'],['Galaxy S25+',158.4,75.8,7.3,'samsung'],['Galaxy S25 Ultra',162.8,77.6,8.2,'samsung-ultra'],
-        ['Galaxy A15',160.1,76.8,8.4,'samsung'],['Galaxy A25',161,76.5,8.3,'samsung'],['Galaxy A35',161.7,78,8.2,'samsung'],['Galaxy A55',161.1,77.4,8.2,'samsung'],['Galaxy Z Flip 5',165.1,71.9,6.9,'samsung'],['Galaxy Z Flip 6',165.1,71.9,6.9,'samsung']
-      ],
-      Xiaomi:[
-        ['Redmi Note 12',165.7,76,7.9,'xiaomi'],['Redmi Note 13',162.2,75.6,7.97,'xiaomi'],['Redmi Note 14 Pro',162.3,74.4,8.2,'xiaomi'],['Redmi 13C',168,78,8.1,'xiaomi'],['POCO X6',161.2,74.2,8,'xiaomi'],['POCO X7',162.3,74.4,8.4,'xiaomi'],['Xiaomi 13',152.8,71.5,7.98,'xiaomi'],['Xiaomi 14',152.8,71.5,8.2,'xiaomi'],['Xiaomi 14 Ultra',161.4,75.3,9.2,'xiaomi']
-      ],
-      Motorola:[
-        ['Moto G54',161.6,73.8,8,'moto-dual'],['Moto G84',160,74.4,7.6,'moto-dual'],['Moto G85',161.9,73.1,7.6,'moto-dual'],['Edge 40',158.4,72,7.6,'moto-triple'],['Edge 50',161.1,72.4,7.8,'moto-triple'],['Edge 50 Pro',161.2,72.4,8.2,'moto-triple']
-      ],
-      Huawei:[
-        ['P30',149.1,71.4,7.6,'huawei'],['P40',148.9,71.06,8.5,'huawei'],['P50 Pro',158.8,72.8,8.5,'huawei'],['P60 Pro',161,74.5,8.3,'huawei'],['Pura 70',157.6,74.3,7.95,'huawei'],['Nova 12',161.3,75,6.9,'huawei']
-      ],
-      'Otra marca':[]
-    };
+var models={"Apple":[["iPhone 12 mini",131.5,64.2,7.4,"dual-diag"],["iPhone 12",146.7,71.5,7.4,"dual-diag"],["iPhone 12 Pro",146.7,71.5,7.4,"triple14"],["iPhone 12 Pro Max",160.8,78.1,7.4,"triple14"],["iPhone 13 mini",131.5,64.2,7.65,"dual-diag"],["iPhone 13",146.7,71.5,7.65,"dual-diag"],["iPhone 13 Pro",146.7,71.5,7.65,"triple14"],["iPhone 13 Pro Max",160.8,78.1,7.65,"triple14"],["iPhone 14",146.7,71.5,7.8,"dual-diag"],["iPhone 14 Plus",160.8,78.1,7.8,"dual-diag"],["iPhone 14 Pro",147.46,71.45,7.85,"triple14"],["iPhone 14 Pro Max",160.7,77.6,7.85,"triple14"],["iPhone 15",147.6,71.6,7.8,"dual-diag"],["iPhone 15 Plus",160.9,77.8,7.8,"dual-diag"],["iPhone 15 Pro",146.6,70.6,8.25,"triple14"],["iPhone 15 Pro Max",159.9,76.7,8.25,"triple14"],["iPhone 16",147.6,71.6,7.8,"dual-vertical"],["iPhone 16 Plus",160.9,77.8,7.8,"dual-vertical"],["iPhone 16 Pro",149.6,71.5,8.25,"triple14"],["iPhone 16 Pro Max",163,77.6,8.25,"triple14"],["iPhone 16e",146.7,71.5,7.8,"single"],["iPhone 17",149.6,71.5,8,"dual-vertical"],["iPhone 17 Pro",150,71.9,8.75,"plateau"],["iPhone 17 Pro Max",163.4,78,8.75,"plateau"],["iPhone Air",156.2,74.7,5.6,"air-single"],["iPhone 17e",146.7,71.5,7.8,"single"]],"Samsung":[["Galaxy S23",146.3,70.9,7.6,"samsung"],["Galaxy S23+",157.8,76.2,7.6,"samsung"],["Galaxy S23 Ultra",163.4,78.1,8.9,"samsung-ultra"],["Galaxy S24",147,70.6,7.6,"samsung"],["Galaxy S24+",158.5,75.9,7.7,"samsung"],["Galaxy S24 Ultra",162.3,79,8.6,"samsung-ultra"],["Galaxy S25",146.9,70.5,7.2,"samsung"],["Galaxy S25+",158.4,75.8,7.3,"samsung"],["Galaxy S25 Ultra",162.8,77.6,8.2,"samsung-ultra"],["Galaxy A15",160.1,76.8,8.4,"samsung"],["Galaxy A25",161,76.5,8.3,"samsung"],["Galaxy A35",161.7,78,8.2,"samsung"],["Galaxy A55",161.1,77.4,8.2,"samsung"],["Galaxy Z Flip 5",165.1,71.9,6.9,"samsung"],["Galaxy Z Flip 6",165.1,71.9,6.9,"samsung"]],"Xiaomi":[["Redmi Note 12",165.7,76,7.9,"xiaomi"],["Redmi Note 13",162.2,75.6,7.97,"xiaomi"],["Redmi Note 14 Pro",162.3,74.4,8.2,"xiaomi"],["Redmi 13C",168,78,8.1,"xiaomi"],["POCO X6",161.2,74.2,8,"xiaomi"],["POCO X7",162.3,74.4,8.4,"xiaomi"],["Xiaomi 13",152.8,71.5,7.98,"xiaomi"],["Xiaomi 14",152.8,71.5,8.2,"xiaomi"],["Xiaomi 14 Ultra",161.4,75.3,9.2,"xiaomi"]],"Motorola":[["Moto G54",161.6,73.8,8,"moto-dual"],["Moto G84",160,74.4,7.6,"moto-dual"],["Moto G85",161.9,73.1,7.6,"moto-dual"],["Edge 40",158.4,72,7.6,"moto-triple"],["Edge 50",161.1,72.4,7.8,"moto-triple"],["Edge 50 Pro",161.2,72.4,8.2,"moto-triple"]],"Huawei":[["P30",149.1,71.4,7.6,"huawei"],["P40",148.9,71.06,8.5,"huawei"],["P50 Pro",158.8,72.8,8.5,"huawei"],["P60 Pro",161,74.5,8.3,"huawei"],["Pura 70",157.6,74.3,7.95,"huawei"],["Nova 12",161.3,75,6.9,"huawei"]],"Otra marca":[]};
 function startDesigner(){
  var root=document.getElementById('smc-designer');
  if(!root || root.getAttribute('data-smc-ready-v2')==='1') return false;
