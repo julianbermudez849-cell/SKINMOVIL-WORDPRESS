@@ -169,6 +169,8 @@ function startDesigner(){
   say(data?'Se abrió WhatsApp. Adjunta el PNG descargado.':'Se abrió WhatsApp para cotizar.');
  });
  renderModels(true);
+ var defaultPhone=(models.Apple||[]).find(function(m){return m[0]==='iPhone 14 Pro';});
+ if(defaultPhone){brand.value='Apple';choose(defaultPhone);}
  say('Personalizador listo. Elige una marca, selecciona un modelo y carga tu fotografía.');
  return true;
 }
