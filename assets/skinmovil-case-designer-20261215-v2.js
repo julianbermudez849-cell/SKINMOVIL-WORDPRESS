@@ -162,15 +162,8 @@ function startDesigner(){
   var all=models[brand.value]||[],q=normalizeText(search.value);
   var matches=q?all.filter(function(m){return normalizeText(m[0]).indexOf(q)!==-1;}):all.slice();
   list.innerHTML='';list.hidden=false;$('smc-custom-fields').hidden=true;
-  if(!all.length){
-   var noBrand=document.createElement('div');noBrand.className='smc-model-empty';noBrand.textContent='No hay modelos precargados para esta marca. Escribe el modelo e ingresa sus medidas.';list.appendChild(noBrand);
-   $('smc-custom-fields').hidden=false;manual($('smc-custom-model').value||'Otro dispositivo');say('Configura las medidas del dispositivo para ver su carcasa.');return;
-  }
-  if(!matches.length){
-   var noMatch=document.createElement('div');noMatch.className='smc-model-empty';noMatch.textContent='No encontramos «'+search.value+'». Cambia la búsqueda o configura el modelo manualmente.';list.appendChild(noMatch);
-   $('smc-custom-fields').hidden=false;$('smc-custom-model').value=search.value;manual(search.value||'Otro dispositivo');
-   say('No hay coincidencias. Puedes ingresar las medidas manualmente.');return;
-  }
+  if(!all.length){var noBrand=document.createElement('div');noBrand.className='smc-model-empty';noBrand.textContent='No hay modelos disponibles.';list.appendChild(noBrand);$('smc-custom-fields').hidden=true;return;}
+  if(!matches.length){var noMatch=document.createElement('div');noMatch.className='smc-model-empty';noMatch.textContent='No encontramos ese iPhone. Revisa el nombre o la referencia.';list.appendChild(noMatch);$('smc-custom-fields').hidden=true;$('smc-search-hint').textContent='Busca una referencia de iPhone incluida en el catálogo.';say('No hay coincidencias en el catálogo de iPhone.');return;}
   matches.forEach(function(m){
    var btn=document.createElement('button');btn.type='button';btn.className='smc-model-option';btn.textContent=m[0];btn.dataset.model=m[0];btn.setAttribute('role','option');
    btn.setAttribute('aria-pressed',selected&&selected.name===m[0]?'true':'false');btn.addEventListener('click',function(){choose(m);});list.appendChild(btn);
@@ -253,9 +246,9 @@ function startDesigner(){
    :'Se abrió el chat de SKIN MÓVIL (+57 305 200 6262). Modelo: '+modelName+'. Selecciona una fotografía para poder adjuntar las dos imágenes.');
  });
  renderModels(true);
- var defaultPhone=(models.Apple||[]).find(function(m){return m[0]==='iPhone 14 Pro';});
+ var defaultPhone=(models.Apple||[]).find(function(m){return m[0]==='iPhone 18 Pro';});
  if(defaultPhone){brand.value='Apple';choose(defaultPhone);}
- say('Personalizador listo. Elige una marca, selecciona un modelo y carga tu fotografía.');
+ say('Personalizador listo. Elige tu modelo de iPhone y carga tu fotografía.');
  return true;
 }
 function watchForDesigner(){
