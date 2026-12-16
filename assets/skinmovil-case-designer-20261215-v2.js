@@ -20,8 +20,10 @@ function startDesigner(){
   ctx.fillStyle='#294568';ctx.beginPath();ctx.arc(x-r*.15,y-r*.15,r*.49,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(190,222,255,.65)';ctx.beginPath();ctx.arc(x-r*.23,y-r*.23,r*.14,0,Math.PI*2);ctx.fill();ctx.restore();
  }
  var modelCameraProfiles={
- iphone18pro:{w:50,h:53,plate:'rounded',lenses:[{x:14,y:14,r:8.2},{x:14,y:38,r:7.5},{x:36,y:14,r:7.5}],flash:[{x:36,y:38,r:2.5}]},
- iphone18promax:{w:53,h:56,plate:'rounded',lenses:[{x:15,y:15,r:8.8},{x:15,y:41,r:8.0},{x:38,y:15,r:8.0}],flash:[{x:38,y:41,r:2.7}]}
+ /* Disposición basada en el plano dimensional trasero de Apple: placa horizontal,
+    dos lentes a la izquierda, tercera lente centrada y flash/sensores a la derecha. */
+ iphone18pro:{w:70,h:48,plate:'rounded',lenses:[{x:13,y:13,r:8.1},{x:13,y:35,r:8.1},{x:36,y:24,r:8.1}],flash:[{x:59,y:12,r:3.0}],details:[{x:59,y:24,r:1.15,color:'#4b5360'},{x:59,y:36,r:3.0,color:'#4d5662'}]},
+ iphone18promax:{w:70,h:48,plate:'rounded',lenses:[{x:13,y:13,r:8.1},{x:13,y:35,r:8.1},{x:36,y:24,r:8.1}],flash:[{x:59,y:12,r:3.0}],details:[{x:59,y:24,r:1.15,color:'#4b5360'},{x:59,y:36,r:3.0,color:'#4d5662'}]}
  };
  function drawProfileCamera(x,y,s,pf){
   var ax=x+4*s,ay=y+4*s;
@@ -37,6 +39,7 @@ function startDesigner(){
    }
   }
   (pf.lenses||[]).forEach(function(l){drawLens(ax+l.x*s,ay+l.y*s,l.r*s);});
+  (pf.details||[]).forEach(function(d){ctx.save();ctx.fillStyle=d.color||'#4b5360';ctx.beginPath();ctx.arc(ax+d.x*s,ay+d.y*s,Math.max(.8,d.r*s),0,Math.PI*2);ctx.fill();ctx.restore();});
   (pf.flash||[]).forEach(function(f){
    ctx.save();ctx.fillStyle='#fff0cf';ctx.beginPath();ctx.arc(ax+f.x*s,ay+f.y*s,Math.max(1.5,f.r*s),0,Math.PI*2);ctx.fill();ctx.strokeStyle='rgba(160,145,112,.65)';ctx.lineWidth=Math.max(.7,s*.25);ctx.stroke();ctx.restore();
   });
