@@ -1,0 +1,187 @@
+(function(){
+function normalizeText(v){return String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');}
+var models={
+      Apple:[
+        ['iPhone 8',138.4,67.3,7.3,'single'],['iPhone 8 Plus',158.4,78.1,7.5,'dual-vertical'],['iPhone X',143.6,70.9,7.7,'dual-vertical'],['iPhone XR',150.9,75.7,8.3,'single'],['iPhone XS',143.6,70.9,7.7,'dual-vertical'],['iPhone XS Max',157.5,77.4,7.7,'dual-vertical'],
+        ['iPhone 11',150.9,75.7,8.3,'dual-diag'],['iPhone 11 Pro',144,71.4,8.1,'triple14'],['iPhone 11 Pro Max',158,77.8,8.1,'triple14'],
+        ['iPhone 12 mini',131.5,64.2,7.4,'dual-diag'],['iPhone 12',146.7,71.5,7.4,'dual-diag'],['iPhone 12 Pro',146.7,71.5,7.4,'triple14'],['iPhone 12 Pro Max',160.8,78.1,7.4,'triple14'],
+        ['iPhone 13 mini',131.5,64.2,7.65,'dual-diag'],['iPhone 13',146.7,71.5,7.65,'dual-diag'],['iPhone 13 Pro',146.7,71.5,7.65,'triple14'],['iPhone 13 Pro Max',160.8,78.1,7.65,'triple14'],
+        ['iPhone 14',146.7,71.5,7.8,'dual-diag'],['iPhone 14 Plus',160.8,78.1,7.8,'dual-diag'],['iPhone 14 Pro',147.46,71.45,7.85,'triple14'],['iPhone 14 Pro Max',160.7,77.6,7.85,'triple14'],
+        ['iPhone 15',147.6,71.6,7.8,'dual-diag'],['iPhone 15 Plus',160.9,77.8,7.8,'dual-diag'],['iPhone 15 Pro',146.6,70.6,8.25,'triple14'],['iPhone 15 Pro Max',159.9,76.7,8.25,'triple14'],
+        ['iPhone 16',147.6,71.6,7.8,'dual-vertical'],['iPhone 16 Plus',160.9,77.8,7.8,'dual-vertical'],['iPhone 16 Pro',149.6,71.5,8.25,'triple14'],['iPhone 16 Pro Max',163,77.6,8.25,'triple14'],['iPhone 16e',146.7,71.5,7.8,'single'],
+        ['iPhone 17',149.6,71.5,8,'dual-vertical'],['iPhone 17 Pro',150,71.9,8.75,'plateau'],['iPhone 17 Pro Max',163.4,78,8.75,'plateau'],['iPhone Air',156.2,74.7,5.6,'air-single'],['iPhone 17e',146.7,71.5,7.8,'single']
+      ],
+      Samsung:[
+        ['Galaxy S23',146.3,70.9,7.6,'samsung'],['Galaxy S23+',157.8,76.2,7.6,'samsung'],['Galaxy S23 Ultra',163.4,78.1,8.9,'samsung-ultra'],
+        ['Galaxy S24',147,70.6,7.6,'samsung'],['Galaxy S24+',158.5,75.9,7.7,'samsung'],['Galaxy S24 Ultra',162.3,79,8.6,'samsung-ultra'],
+        ['Galaxy S25',146.9,70.5,7.2,'samsung'],['Galaxy S25+',158.4,75.8,7.3,'samsung'],['Galaxy S25 Ultra',162.8,77.6,8.2,'samsung-ultra'],
+        ['Galaxy A15',160.1,76.8,8.4,'samsung'],['Galaxy A25',161,76.5,8.3,'samsung'],['Galaxy A35',161.7,78,8.2,'samsung'],['Galaxy A55',161.1,77.4,8.2,'samsung'],['Galaxy Z Flip 5',165.1,71.9,6.9,'samsung'],['Galaxy Z Flip 6',165.1,71.9,6.9,'samsung']
+      ],
+      Xiaomi:[
+        ['Redmi Note 12',165.7,76,7.9,'xiaomi'],['Redmi Note 13',162.2,75.6,7.97,'xiaomi'],['Redmi Note 14 Pro',162.3,74.4,8.2,'xiaomi'],['Redmi 13C',168,78,8.1,'xiaomi'],['POCO X6',161.2,74.2,8,'xiaomi'],['POCO X7',162.3,74.4,8.4,'xiaomi'],['Xiaomi 13',152.8,71.5,7.98,'xiaomi'],['Xiaomi 14',152.8,71.5,8.2,'xiaomi'],['Xiaomi 14 Ultra',161.4,75.3,9.2,'xiaomi']
+      ],
+      Motorola:[
+        ['Moto G54',161.6,73.8,8,'moto-dual'],['Moto G84',160,74.4,7.6,'moto-dual'],['Moto G85',161.9,73.1,7.6,'moto-dual'],['Edge 40',158.4,72,7.6,'moto-triple'],['Edge 50',161.1,72.4,7.8,'moto-triple'],['Edge 50 Pro',161.2,72.4,8.2,'moto-triple']
+      ],
+      Huawei:[
+        ['P30',149.1,71.4,7.6,'huawei'],['P40',148.9,71.06,8.5,'huawei'],['P50 Pro',158.8,72.8,8.5,'huawei'],['P60 Pro',161,74.5,8.3,'huawei'],['Pura 70',157.6,74.3,7.95,'huawei'],['Nova 12',161.3,75,6.9,'huawei']
+      ],
+      'Otra marca':[]
+    };
+function startDesigner(){
+ var root=document.getElementById('smc-designer');
+ if(!root || root.getAttribute('data-smc-ready-v2')==='1') return false;
+ var $=function(id){return root.querySelector('#'+id);};
+ var brand=$('smc-brand'),search=$('smc-search'),list=$('smc-model'),canvas=$('smc-canvas');
+ var file=$('smc-file'),ctx=canvas&&canvas.getContext?canvas.getContext('2d'):null;
+ if(!brand||!search||!list||!canvas||!ctx) return false;
+ root.setAttribute('data-smc-ready-v2','1');
+ var selected=null,photo=null,zoom=1,panX=0,panY=0,dragging=false,lastX=0,lastY=0;
+ function say(msg){var el=$('smc-status');if(el)el.textContent=msg;}
+ function rounded(x,y,w,h,r,fill,stroke,lw){
+  r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.stroke();}
+ }
+ function drawLens(x,y,r){
+  ctx.save();ctx.fillStyle='#111820';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#9ca8b6';ctx.lineWidth=Math.max(1,r*.14);ctx.stroke();
+  ctx.fillStyle='#294568';ctx.beginPath();ctx.arc(x-r*.15,y-r*.15,r*.49,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(190,222,255,.65)';ctx.beginPath();ctx.arc(x-r*.23,y-r*.23,r*.14,0,Math.PI*2);ctx.fill();ctx.restore();
+ }
+ function drawCamera(x,y,s,w,type){
+  var p=function(n){return n*s;},ax=x+p(4),ay=y+p(4);
+  function plate(wi,he){rounded(ax,ay,p(wi),p(he),p(8),'#cbd1da','#aab2be',Math.max(1,p(.4)));}
+  if(type==='single'||type==='air-single'){plate(32,33);drawLens(ax+p(15),ay+p(15),p(7));}
+  else if(type==='dual-diag'){plate(41,44);drawLens(ax+p(12),ay+p(12),p(7));drawLens(ax+p(29),ay+p(30),p(7));}
+  else if(type==='dual-vertical'){plate(36,51);drawLens(ax+p(17),ay+p(13),p(7));drawLens(ax+p(17),ay+p(38),p(7));}
+  else if(type==='triple14'){plate(45,48);drawLens(ax+p(13),ay+p(13),p(6.5));drawLens(ax+p(13),ay+p(36),p(6.5));drawLens(ax+p(33),ay+p(24),p(6.5));}
+  else if(type==='plateau'){plate(Math.max(48,w/s-8),49);drawLens(ax+p(14),ay+p(13),p(7));drawLens(ax+p(14),ay+p(36),p(7));drawLens(ax+p(35),ay+p(24),p(7));}
+  else if(type==='samsung'||type==='samsung-ultra'){
+   var n=type==='samsung-ultra'?4:3;for(var i=0;i<n;i++)drawLens(ax+p(10),ay+p(10+i*15),p(type==='samsung-ultra'?6.1:5.7));
+  }
+  else if(type==='moto-dual'||type==='moto-triple'){
+   plate(37,51);var n2=type==='moto-triple'?3:2;for(var j=0;j<n2;j++)drawLens(ax+p(14),ay+p(11+j*16),p(6));
+  }
+  else if(type==='xiaomi'||type==='huawei'){
+   ctx.fillStyle='#cbd1da';ctx.strokeStyle='#aab2be';ctx.beginPath();ctx.arc(ax+p(25),ay+p(26),p(22),0,Math.PI*2);ctx.fill();ctx.stroke();
+   drawLens(ax+p(18),ay+p(18),p(6));drawLens(ax+p(33),ay+p(18),p(6));drawLens(ax+p(18),ay+p(34),p(6));
+  }else{plate(35,49);drawLens(ax+p(16),ay+p(13),p(6));drawLens(ax+p(16),ay+p(35),p(6));}
+  ctx.fillStyle='#fff1cf';ctx.beginPath();ctx.arc(ax+p(35),ay+p(8),p(2.6),0,Math.PI*2);ctx.fill();
+ }
+ function draw(){
+  var W=canvas.width,H=canvas.height;ctx.clearRect(0,0,W,H);
+  var bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#f9fafc');bg.addColorStop(1,'#edf0f4');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  if(!selected)return;
+  var rim=3,cw=selected.w+rim*2,ch=selected.h+rim*2;
+  var scale=Math.min((W-150)/cw,(H-180)/ch)*.68;
+  var bw=selected.w*scale,bh=selected.h*scale,outerW=cw*scale,outerH=ch*scale;
+  var ox=(W-outerW)/2,oy=(H-outerH)/2,bx=ox+rim*scale,by=oy+rim*scale,rad=Math.min(36,bw*.095);
+  ctx.save();ctx.shadowColor='rgba(20,29,42,.22)';ctx.shadowBlur=23;ctx.shadowOffsetY=10;
+  rounded(ox,oy,outerW,outerH,Math.min(40,bw*.1),'#222a35','#111720',5);ctx.restore();
+  ctx.save();ctx.beginPath();ctx.moveTo(bx+rad,by);ctx.arcTo(bx+bw,by,bx+bw,by+rad,rad);ctx.arcTo(bx+bw,by+bh,bx+bw-rad,by+bh,rad);ctx.arcTo(bx,by+bh,bx,by+bh-rad,rad);ctx.arcTo(bx,by,bx+rad,by,rad);ctx.closePath();ctx.clip();
+  if(photo){
+   var fit=Math.max(bw/photo.width,bh/photo.height),dw=photo.width*fit*zoom,dh=photo.height*fit*zoom;
+   var maxX=Math.max(0,(dw-bw)/2),maxY=Math.max(0,(dh-bh)/2);
+   panX=Math.max(-maxX,Math.min(maxX,panX));panY=Math.max(-maxY,Math.min(maxY,panY));
+   ctx.drawImage(photo,bx+(bw-dw)/2+panX,by+(bh-dh)/2+panY,dw,dh);
+  }else{
+   var fill=ctx.createLinearGradient(bx,by,bx+bw,by+bh);fill.addColorStop(0,'#e7ebf1');fill.addColorStop(1,'#cfd6df');ctx.fillStyle=fill;ctx.fillRect(bx,by,bw,bh);
+  }
+  ctx.restore();
+  rounded(bx,by,bw,bh,rad,null,'rgba(255,255,255,.75)',2);
+  drawCamera(bx,by,scale,bw,selected.camera);
+  ctx.fillStyle='rgba(20,25,33,.55)';ctx.font='600 14px Arial';ctx.textAlign='center';ctx.fillText(selected.name,W/2,H-24);
+  canvas.setAttribute('data-selected-model',selected.name);canvas.setAttribute('data-camera-profile',selected.camera);canvas.setAttribute('data-drawn','1');
+ }
+ function updateSpec(){
+  $('smc-preview-name').textContent=selected.name;
+  $('smc-spec').innerHTML='<span><strong>'+selected.h+'</strong> mm alto</span><span><strong>'+selected.w+'</strong> mm ancho</span><span>Medidas de referencia</span>';
+ }
+ function choose(m){
+  selected={name:m[0],h:m[1],w:m[2],t:m[3],camera:m[4]};
+  Array.prototype.forEach.call(list.querySelectorAll('button[data-model]'),function(b){b.setAttribute('aria-pressed',b.dataset.model===m[0]?'true':'false');});
+  $('smc-custom-fields').hidden=true;updateSpec();draw();say('Carcasa actualizada: '+selected.name+'.');
+ }
+ function manual(name){
+  selected={name:name||'Otro dispositivo',h:150,w:72,t:9,camera:'generic'};
+  $('smc-preview-name').textContent=selected.name;updateSpec();draw();
+ }
+ function updateManual(){
+  if(!selected||!selected.manual)manual($('smc-custom-model').value||search.value||'Otro dispositivo');
+  var w=parseFloat($('smc-width').value),h=parseFloat($('smc-height').value);
+  if(w>=55&&w<=100)selected.w=w;if(h>=115&&h<=190)selected.h=h;
+  selected.name=$('smc-custom-model').value.trim()||search.value.trim()||selected.name;
+  $('smc-preview-name').textContent=selected.name;updateSpec();draw();
+ }
+ function renderModels(reset){
+  var all=models[brand.value]||[],q=normalizeText(search.value);
+  var matches=q?all.filter(function(m){return normalizeText(m[0]).indexOf(q)!==-1;}):all.slice();
+  list.innerHTML='';list.hidden=false;$('smc-custom-fields').hidden=true;
+  if(!all.length){
+   var noBrand=document.createElement('div');noBrand.className='smc-model-empty';noBrand.textContent='No hay modelos precargados para esta marca. Escribe el modelo e ingresa sus medidas.';list.appendChild(noBrand);
+   $('smc-custom-fields').hidden=false;manual($('smc-custom-model').value||'Otro dispositivo');say('Configura las medidas del dispositivo para ver su carcasa.');return;
+  }
+  if(!matches.length){
+   var noMatch=document.createElement('div');noMatch.className='smc-model-empty';noMatch.textContent='No encontramos «'+search.value+'». Cambia la búsqueda o configura el modelo manualmente.';list.appendChild(noMatch);
+   $('smc-custom-fields').hidden=false;$('smc-custom-model').value=search.value;manual(search.value||'Otro dispositivo');
+   say('No hay coincidencias. Puedes ingresar las medidas manualmente.');return;
+  }
+  matches.forEach(function(m){
+   var btn=document.createElement('button');btn.type='button';btn.className='smc-model-option';btn.textContent=m[0];btn.dataset.model=m[0];btn.setAttribute('role','option');
+   btn.setAttribute('aria-pressed',selected&&selected.name===m[0]?'true':'false');btn.addEventListener('click',function(){choose(m);});list.appendChild(btn);
+  });
+  $('smc-search-hint').textContent='Mostrando '+matches.length+' de '+all.length+' modelos. Selecciona uno.';
+  var currentMatch=selected&&matches.find(function(m){return m[0]===selected.name;});
+  if(reset||!currentMatch)choose(matches[0]);
+  else draw();
+ }
+ brand.addEventListener('change',function(){
+  search.value='';$('smc-custom-model').value='';$('smc-width').value='';$('smc-height').value='';renderModels(true);
+ });
+ search.addEventListener('input',function(){renderModels(false);});
+ $('smc-custom-model').addEventListener('input',function(){if(selected&&selected.manual){selected.name=this.value||search.value||'Otro dispositivo';updateSpec();draw();}});
+ $('smc-width').addEventListener('input',updateManual);$('smc-height').addEventListener('input',updateManual);
+ file.addEventListener('change',function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  if(f.size>15*1024*1024){say('La imagen supera los 15 MB. Selecciona una más ligera.');this.value='';return;}
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type)){say('Formato no compatible. Selecciona JPG, PNG o WEBP.');this.value='';return;}
+  var reader=new FileReader();say('Cargando fotografía…');
+  reader.onerror=function(){say('No se pudo leer la fotografía. Intenta de nuevo.');};
+  reader.onload=function(){
+   var img=new Image();img.onload=function(){
+    photo=img;zoom=1;panX=0;panY=0;$('smc-zoom').value=100;$('smc-zoom-value').textContent='100%';
+    $('smc-file-name').textContent=f.name;$('smc-empty').hidden=true;$('smc-static-case').hidden=true;draw();
+    say('Fotografía visible en la carcasa. Arrástrala para ajustar el encuadre.');
+   };img.onerror=function(){say('No se pudo visualizar la imagen. Prueba con JPG o PNG.');};img.src=reader.result;
+  };reader.readAsDataURL(f);
+ });
+ $('smc-zoom').addEventListener('input',function(){zoom=Number(this.value)/100;$('smc-zoom-value').textContent=this.value+'%';draw();});
+ $('smc-reset').addEventListener('click',function(){zoom=1;panX=0;panY=0;$('smc-zoom').value=100;$('smc-zoom-value').textContent='100%';draw();say('Fotografía centrada.');});
+ canvas.addEventListener('pointerdown',function(e){if(!photo)return;dragging=true;lastX=e.clientX;lastY=e.clientY;if(canvas.setPointerCapture)canvas.setPointerCapture(e.pointerId);});
+ canvas.addEventListener('pointermove',function(e){if(!dragging)return;var r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;panX+=(e.clientX-lastX)*canvas.width/r.width;panY+=(e.clientY-lastY)*canvas.height/r.height;lastX=e.clientX;lastY=e.clientY;draw();});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){canvas.addEventListener(ev,function(){dragging=false;});});
+ function exportPng(){if(!photo){say('Primero selecciona una fotografía.');return null;}draw();try{return canvas.toDataURL('image/png');}catch(e){say('No se pudo preparar el PNG.');return null;}}
+ function download(data){var a=document.createElement('a');a.href=data;a.download='diseno-funda-'+normalizeText(selected.name)+'.png';root.appendChild(a);a.click();a.remove();}
+ $('smc-download').addEventListener('click',function(){var data=exportPng();if(data){download(data);say('Diseño descargado.');}});
+ $('smc-whatsapp').addEventListener('click',function(e){
+  e.preventDefault();var note='Hola, SKIN MÓVIL. Quiero cotizar una funda personalizada para '+(selected?selected.name:'mi teléfono')+'.';
+  var data=photo?exportPng():null;if(data){download(data);note+=' Descargué el diseño PNG y lo adjuntaré en este chat.';}
+  note+=' ¿Me confirman disponibilidad y compatibilidad?';
+  window.open('https://wa.me/573052006262?text='+encodeURIComponent(note),'_blank','noopener');
+  say(data?'Se abrió WhatsApp. Adjunta el PNG descargado.':'Se abrió WhatsApp para cotizar.');
+ });
+ renderModels(true);
+ say('Personalizador listo. Elige una marca, selecciona un modelo y carga tu fotografía.');
+ return true;
+}
+function watchForDesigner(){
+ if(startDesigner())return;
+ if(document.documentElement && window.MutationObserver){
+  var obs=new MutationObserver(function(){if(startDesigner())obs.disconnect();});
+  obs.observe(document.documentElement,{childList:true,subtree:true});
+ }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watchForDesigner,{once:true});
+else watchForDesigner();
+window.addEventListener('load',watchForDesigner,{once:true});
+setTimeout(watchForDesigner,800);
+setTimeout(watchForDesigner,2200);
+})();
