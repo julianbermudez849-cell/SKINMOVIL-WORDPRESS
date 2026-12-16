@@ -1,6 +1,6 @@
 (function(){
 function normalizeText(v){return String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');}
-var models={"Apple":[["iPhone 11",150.9,75.7,8.3,"iphone11"],["iPhone 12 mini",131.5,64.2,7.4,"dual-diag"],["iPhone 12",146.7,71.5,7.4,"dual-diag"],["iPhone 12 Pro",146.7,71.5,7.4,"triple14"],["iPhone 12 Pro Max",160.8,78.1,7.4,"triple14"],["iPhone 13 mini",131.5,64.2,7.65,"dual-diag"],["iPhone 13",146.7,71.5,7.65,"dual-diag"],["iPhone 13 Pro",146.7,71.5,7.65,"triple14"],["iPhone 13 Pro Max",160.8,78.1,7.65,"triple14"],["iPhone 14",146.7,71.5,7.8,"dual-diag"],["iPhone 14 Plus",160.8,78.1,7.8,"dual-diag"],["iPhone 14 Pro",147.46,71.45,7.85,"triple14"],["iPhone 14 Pro Max",160.7,77.6,7.85,"triple14"],["iPhone 15",147.6,71.6,7.8,"dual-diag"],["iPhone 15 Plus",160.9,77.8,7.8,"dual-diag"],["iPhone 15 Pro",146.6,70.6,8.25,"triple14"],["iPhone 15 Pro Max",159.9,76.7,8.25,"triple14"],["iPhone 16",147.6,71.6,7.8,"dual-vertical"],["iPhone 16 Plus",160.9,77.8,7.8,"dual-vertical"],["iPhone 16 Pro",149.6,71.5,8.25,"triple14"],["iPhone 16 Pro Max",163,77.6,8.25,"triple14"],["iPhone 16e",146.7,71.5,7.8,"single"],["iPhone 17",149.6,71.5,8,"dual-vertical"],["iPhone 17 Pro",150,71.9,8.75,"plateau"],["iPhone 17 Pro Max",163.4,78,8.75,"plateau"],["iPhone Air",156.2,74.7,5.6,"air-single"],["iPhone 17e",146.7,71.5,7.8,"single"]],"Samsung":[["Galaxy S23",146.3,70.9,7.6,"samsung"],["Galaxy S23+",157.8,76.2,7.6,"samsung"],["Galaxy S23 Ultra",163.4,78.1,8.9,"samsung-ultra"],["Galaxy S24",147,70.6,7.6,"samsung"],["Galaxy S24+",158.5,75.9,7.7,"samsung"],["Galaxy S24 Ultra",162.3,79,8.6,"samsung-ultra"],["Galaxy S25",146.9,70.5,7.2,"samsung"],["Galaxy S25+",158.4,75.8,7.3,"samsung"],["Galaxy S25 Ultra",162.8,77.6,8.2,"samsung-ultra"],["Galaxy A15",160.1,76.8,8.4,"samsung"],["Galaxy A25",161,76.5,8.3,"samsung"],["Galaxy A35",161.7,78,8.2,"samsung"],["Galaxy A55",161.1,77.4,8.2,"samsung"],["Galaxy Z Flip 5",165.1,71.9,6.9,"samsung"],["Galaxy Z Flip 6",165.1,71.9,6.9,"samsung"]],"Xiaomi":[["Redmi Note 12",165.7,76,7.9,"xiaomi"],["Redmi Note 13",162.2,75.6,7.97,"xiaomi"],["Redmi Note 14 Pro",162.3,74.4,8.2,"xiaomi"],["Redmi 13C",168,78,8.1,"xiaomi"],["POCO X6",161.2,74.2,8,"xiaomi"],["POCO X7",162.3,74.4,8.4,"xiaomi"],["Xiaomi 13",152.8,71.5,7.98,"xiaomi"],["Xiaomi 14",152.8,71.5,8.2,"xiaomi"],["Xiaomi 14 Ultra",161.4,75.3,9.2,"xiaomi"]],"Motorola":[["Moto G54",161.6,73.8,8,"moto-dual"],["Moto G84",160,74.4,7.6,"moto-dual"],["Moto G85",161.9,73.1,7.6,"moto-dual"],["Edge 40",158.4,72,7.6,"moto-triple"],["Edge 50",161.1,72.4,7.8,"moto-triple"],["Edge 50 Pro",161.2,72.4,8.2,"moto-triple"]],"Huawei":[["P30",149.1,71.4,7.6,"huawei"],["P40",148.9,71.06,8.5,"huawei"],["P50 Pro",158.8,72.8,8.5,"huawei"],["P60 Pro",161,74.5,8.3,"huawei"],["Pura 70",157.6,74.3,7.95,"huawei"],["Nova 12",161.3,75,6.9,"huawei"]],"Otra marca":[]};
+var models={"Apple":[["iPhone 11",150.9,75.7,8.3,"iphone11"],["iPhone 12 mini",131.5,64.2,7.4,"dual-diag"],["iPhone 12",146.7,71.5,7.4,"dual-diag"],["iPhone 12 Pro",146.7,71.5,7.4,"triple14"],["iPhone 12 Pro Max",160.8,78.1,7.4,"triple14"],["iPhone 13 mini",131.5,64.2,7.65,"dual-diag"],["iPhone 13",146.7,71.5,7.65,"dual-diag"],["iPhone 13 Pro",146.7,71.5,7.65,"triple14"],["iPhone 13 Pro Max",160.8,78.1,7.65,"triple14"],["iPhone 14",146.7,71.5,7.8,"dual-diag"],["iPhone 14 Plus",160.8,78.1,7.8,"dual-diag"],["iPhone 14 Pro",147.46,71.45,7.85,"triple14"],["iPhone 14 Pro Max",160.7,77.6,7.85,"triple14"],["iPhone 15",147.6,71.6,7.8,"dual-diag"],["iPhone 15 Plus",160.9,77.8,7.8,"dual-diag"],["iPhone 15 Pro",146.6,70.6,8.25,"triple14"],["iPhone 15 Pro Max",159.9,76.7,8.25,"triple14"],["iPhone 16",147.6,71.6,7.8,"dual-vertical"],["iPhone 16 Plus",160.9,77.8,7.8,"dual-vertical"],["iPhone 16 Pro",149.6,71.5,8.25,"triple14"],["iPhone 16 Pro Max",163,77.6,8.25,"triple14"],["iPhone 16e",146.7,71.5,7.8,"single"],["iPhone 17",149.6,71.5,8,"dual-vertical"],["iPhone 17 Pro",150,71.9,8.75,"plateau"],["iPhone 17 Pro Max",163.4,78,8.75,"plateau"],["iPhone Air",156.2,74.7,5.6,"air-single"],["iPhone 17e",146.7,71.5,7.8,"single"],["iPhone 18 Pro",150,71.9,8.75,"iphone18pro"],["iPhone 18 Pro Max",163.4,78,8.75,"iphone18promax"]]};
 function startDesigner(){
  var root=document.getElementById('smc-designer');
  if(!root || root.getAttribute('data-smc-ready-v2')==='1') return false;
@@ -20,45 +20,8 @@ function startDesigner(){
   ctx.fillStyle='#294568';ctx.beginPath();ctx.arc(x-r*.15,y-r*.15,r*.49,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(190,222,255,.65)';ctx.beginPath();ctx.arc(x-r*.23,y-r*.23,r*.14,0,Math.PI*2);ctx.fill();ctx.restore();
  }
  var modelCameraProfiles={
-  galaxys23:{w:34,h:55,plate:'none',lenses:[{x:10,y:9,r:5.6},{x:10,y:27,r:5.6},{x:10,y:45,r:5.6}],flash:[{x:25,y:10,r:2.1}]},
-  galaxys23plus:{w:34,h:55,plate:'none',lenses:[{x:10,y:9,r:5.7},{x:10,y:27,r:5.7},{x:10,y:45,r:5.7}],flash:[{x:25,y:10,r:2.1}]},
-  galaxys23ultra:{w:44,h:72,plate:'none',lenses:[{x:10,y:9,r:5.9},{x:10,y:27,r:5.9},{x:10,y:45,r:5.9},{x:10,y:63,r:5.9},{x:29,y:16,r:3.1}],flash:[{x:29,y:48,r:2.2},{x:29,y:62,r:1.8}]},
-  galaxys24:{w:34,h:56,plate:'none',lenses:[{x:10,y:9,r:5.6},{x:10,y:28,r:5.6},{x:10,y:47,r:5.6}],flash:[{x:25,y:10,r:2.1}]},
-  galaxys24plus:{w:34,h:56,plate:'none',lenses:[{x:10,y:9,r:5.7},{x:10,y:28,r:5.7},{x:10,y:47,r:5.7}],flash:[{x:25,y:10,r:2.1}]},
-  galaxys24ultra:{w:45,h:72,plate:'none',lenses:[{x:10,y:9,r:6.0},{x:10,y:28,r:6.0},{x:10,y:47,r:6.0},{x:10,y:66,r:5.5}],flash:[{x:29,y:12,r:2.2},{x:29,y:48,r:2.0}]},
-  galaxys25:{w:34,h:56,plate:'none',lenses:[{x:10,y:9,r:5.6},{x:10,y:28,r:5.6},{x:10,y:47,r:5.6}],flash:[{x:25,y:10,r:2.1}]},
-  galaxys25plus:{w:34,h:56,plate:'none',lenses:[{x:10,y:9,r:5.7},{x:10,y:28,r:5.7},{x:10,y:47,r:5.7}],flash:[{x:25,y:10,r:2.1}]},
-  galaxys25ultra:{w:46,h:74,plate:'none',lenses:[{x:10,y:9,r:6.0},{x:10,y:28,r:6.0},{x:10,y:47,r:6.0},{x:10,y:66,r:5.6}],flash:[{x:29,y:12,r:2.2},{x:29,y:48,r:2.0}]},
-  galaxya15:{w:33,h:52,plate:'none',lenses:[{x:10,y:9,r:5.0},{x:10,y:26,r:5.0},{x:10,y:43,r:5.0}],flash:[{x:25,y:10,r:2.0}]},
-  galaxya25:{w:34,h:55,plate:'none',lenses:[{x:10,y:9,r:5.2},{x:10,y:27,r:5.2},{x:10,y:45,r:5.2}],flash:[{x:25,y:10,r:2.0}]},
-  galaxya35:{w:34,h:57,plate:'none',lenses:[{x:10,y:9,r:5.5},{x:10,y:28,r:5.5},{x:10,y:47,r:5.5}],flash:[{x:25,y:11,r:2.0}]},
-  galaxya55:{w:35,h:58,plate:'none',lenses:[{x:10,y:9,r:5.7},{x:10,y:28,r:5.7},{x:10,y:48,r:5.7}],flash:[{x:26,y:11,r:2.0}]},
-  galaxyzflip5:{w:38,h:46,plate:'none',lenses:[{x:10,y:11,r:6.0},{x:10,y:31,r:6.0}],flash:[{x:28,y:11,r:2.2}]},
-  galaxyzflip6:{w:38,h:46,plate:'none',lenses:[{x:10,y:11,r:6.0},{x:10,y:31,r:6.0}],flash:[{x:28,y:11,r:2.2}]},
-
-  redminote12:{w:43,h:53,plate:'rounded',lenses:[{x:12,y:12,r:7.1},{x:12,y:34,r:6.2},{x:31,y:34,r:3.5}],flash:[{x:31,y:12,r:2.4}]},
-  redminote13:{w:45,h:55,plate:'rounded',lenses:[{x:12,y:12,r:7.5},{x:12,y:35,r:7.0},{x:33,y:12,r:3.4}],flash:[{x:33,y:35,r:2.3}]},
-  redminote14pro:{w:48,h:51,plate:'rounded',lenses:[{x:13,y:13,r:7.0},{x:35,y:13,r:6.0},{x:13,y:36,r:6.0}],flash:[{x:35,y:36,r:2.4}]},
-  redmi13c:{w:43,h:47,plate:'rounded',lenses:[{x:12,y:12,r:6.3},{x:31,y:12,r:5.5},{x:12,y:32,r:5.0}],flash:[{x:31,y:32,r:2.1}]},
-  pocox6:{w:55,h:37,plate:'wide',lenses:[{x:12,y:12,r:7.0},{x:34,y:12,r:6.2}],flash:[{x:12,y:29,r:2.2}]},
-  pocox7:{w:48,h:52,plate:'rounded',lenses:[{x:13,y:13,r:7.1},{x:13,y:36,r:6.0},{x:34,y:13,r:3.8}],flash:[{x:34,y:36,r:2.2}]},
-  xiaomi13:{w:43,h:45,plate:'rounded',lenses:[{x:12,y:12,r:6.2},{x:12,y:33,r:6.2},{x:32,y:12,r:5.0}],flash:[{x:32,y:33,r:2.1}]},
-  xiaomi14:{w:44,h:47,plate:'rounded',lenses:[{x:12,y:12,r:6.5},{x:12,y:34,r:6.5},{x:33,y:12,r:5.2}],flash:[{x:33,y:34,r:2.2}]},
-  xiaomi14ultra:{w:53,h:53,plate:'circle',lenses:[{x:16,y:16,r:7.2},{x:37,y:16,r:7.2},{x:16,y:37,r:7.2},{x:37,y:37,r:7.2}],flash:[{x:47,y:5,r:2.1}]},
-
-  motog54:{w:39,h:49,plate:'rounded',lenses:[{x:12,y:12,r:6.7},{x:12,y:33,r:6.2}],flash:[{x:29,y:12,r:2.2}]},
-  motog84:{w:40,h:49,plate:'rounded',lenses:[{x:12,y:12,r:7.0},{x:12,y:33,r:6.5}],flash:[{x:29,y:12,r:2.2}]},
-  motog85:{w:40,h:52,plate:'rounded',lenses:[{x:12,y:12,r:7.0},{x:12,y:34,r:6.2}],flash:[{x:29,y:12,r:2.2}]},
-  edge40:{w:43,h:47,plate:'rounded',lenses:[{x:13,y:13,r:8.0},{x:13,y:35,r:6.2}],flash:[{x:33,y:13,r:2.2}]},
-  edge50:{w:43,h:51,plate:'rounded',lenses:[{x:13,y:13,r:7.2},{x:13,y:35,r:6.2},{x:33,y:13,r:4.4}],flash:[{x:33,y:35,r:2.2}]},
-  edge50pro:{w:47,h:52,plate:'rounded',lenses:[{x:13,y:13,r:7.4},{x:13,y:36,r:6.4},{x:35,y:13,r:5.0}],flash:[{x:35,y:36,r:2.3}]},
-
-  p30:{w:36,h:61,plate:'rounded',lenses:[{x:12,y:10,r:5.6},{x:12,y:29,r:5.6},{x:12,y:48,r:5.6}],flash:[{x:27,y:10,r:2.2}]},
-  p40:{w:43,h:61,plate:'rounded',lenses:[{x:12,y:11,r:6.0},{x:12,y:30,r:6.0},{x:12,y:49,r:6.0},{x:31,y:11,r:3.3}],flash:[{x:31,y:49,r:2.2}]},
-  p50pro:{w:49,h:54,plate:'rounded',lenses:[{x:15,y:16,r:9.0},{x:15,y:39,r:8.0},{x:36,y:16,r:5.0}],flash:[{x:36,y:39,r:2.3}]},
-  p60pro:{w:43,h:59,plate:'rounded',lenses:[{x:13,y:12,r:6.0},{x:13,y:31,r:8.0},{x:13,y:50,r:6.0}],flash:[{x:31,y:12,r:2.3}]},
-  pura70:{w:47,h:49,plate:'rounded',lenses:[{x:13,y:13,r:6.8},{x:34,y:13,r:6.8},{x:23,y:34,r:7.0}],flash:[{x:36,y:37,r:2.2}]},
-  nova12:{w:38,h:55,plate:'rounded',lenses:[{x:12,y:11,r:6.2},{x:12,y:31,r:6.2},{x:12,y:48,r:4.0}],flash:[{x:28,y:11,r:2.0}]}
+ iphone18pro:{w:50,h:53,plate:'rounded',lenses:[{x:14,y:14,r:8.2},{x:14,y:38,r:7.5},{x:36,y:14,r:7.5}],flash:[{x:36,y:38,r:2.5}]},
+ iphone18promax:{w:53,h:56,plate:'rounded',lenses:[{x:15,y:15,r:8.8},{x:15,y:41,r:8.0},{x:38,y:15,r:8.0}],flash:[{x:38,y:41,r:2.7}]}
  };
  function drawProfileCamera(x,y,s,pf){
   var ax=x+4*s,ay=y+4*s;
