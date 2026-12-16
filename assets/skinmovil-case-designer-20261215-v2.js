@@ -19,7 +19,71 @@ function startDesigner(){
   ctx.save();ctx.fillStyle='#111820';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#9ca8b6';ctx.lineWidth=Math.max(1,r*.14);ctx.stroke();
   ctx.fillStyle='#294568';ctx.beginPath();ctx.arc(x-r*.15,y-r*.15,r*.49,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(190,222,255,.65)';ctx.beginPath();ctx.arc(x-r*.23,y-r*.23,r*.14,0,Math.PI*2);ctx.fill();ctx.restore();
  }
- function drawCamera(x,y,s,w,type){
+ var modelCameraProfiles={
+  galaxys23:{w:34,h:55,plate:'none',lenses:[{x:10,y:9,r:5.6},{x:10,y:27,r:5.6},{x:10,y:45,r:5.6}],flash:[{x:25,y:10,r:2.1}]},
+  galaxys23plus:{w:34,h:55,plate:'none',lenses:[{x:10,y:9,r:5.7},{x:10,y:27,r:5.7},{x:10,y:45,r:5.7}],flash:[{x:25,y:10,r:2.1}]},
+  galaxys23ultra:{w:44,h:72,plate:'none',lenses:[{x:10,y:9,r:5.9},{x:10,y:27,r:5.9},{x:10,y:45,r:5.9},{x:10,y:63,r:5.9},{x:29,y:16,r:3.1}],flash:[{x:29,y:48,r:2.2},{x:29,y:62,r:1.8}]},
+  galaxys24:{w:34,h:56,plate:'none',lenses:[{x:10,y:9,r:5.6},{x:10,y:28,r:5.6},{x:10,y:47,r:5.6}],flash:[{x:25,y:10,r:2.1}]},
+  galaxys24plus:{w:34,h:56,plate:'none',lenses:[{x:10,y:9,r:5.7},{x:10,y:28,r:5.7},{x:10,y:47,r:5.7}],flash:[{x:25,y:10,r:2.1}]},
+  galaxys24ultra:{w:45,h:72,plate:'none',lenses:[{x:10,y:9,r:6.0},{x:10,y:28,r:6.0},{x:10,y:47,r:6.0},{x:10,y:66,r:5.5}],flash:[{x:29,y:12,r:2.2},{x:29,y:48,r:2.0}]},
+  galaxys25:{w:34,h:56,plate:'none',lenses:[{x:10,y:9,r:5.6},{x:10,y:28,r:5.6},{x:10,y:47,r:5.6}],flash:[{x:25,y:10,r:2.1}]},
+  galaxys25plus:{w:34,h:56,plate:'none',lenses:[{x:10,y:9,r:5.7},{x:10,y:28,r:5.7},{x:10,y:47,r:5.7}],flash:[{x:25,y:10,r:2.1}]},
+  galaxys25ultra:{w:46,h:74,plate:'none',lenses:[{x:10,y:9,r:6.0},{x:10,y:28,r:6.0},{x:10,y:47,r:6.0},{x:10,y:66,r:5.6}],flash:[{x:29,y:12,r:2.2},{x:29,y:48,r:2.0}]},
+  galaxya15:{w:33,h:52,plate:'none',lenses:[{x:10,y:9,r:5.0},{x:10,y:26,r:5.0},{x:10,y:43,r:5.0}],flash:[{x:25,y:10,r:2.0}]},
+  galaxya25:{w:34,h:55,plate:'none',lenses:[{x:10,y:9,r:5.2},{x:10,y:27,r:5.2},{x:10,y:45,r:5.2}],flash:[{x:25,y:10,r:2.0}]},
+  galaxya35:{w:34,h:57,plate:'none',lenses:[{x:10,y:9,r:5.5},{x:10,y:28,r:5.5},{x:10,y:47,r:5.5}],flash:[{x:25,y:11,r:2.0}]},
+  galaxya55:{w:35,h:58,plate:'none',lenses:[{x:10,y:9,r:5.7},{x:10,y:28,r:5.7},{x:10,y:48,r:5.7}],flash:[{x:26,y:11,r:2.0}]},
+  galaxyzflip5:{w:38,h:46,plate:'none',lenses:[{x:10,y:11,r:6.0},{x:10,y:31,r:6.0}],flash:[{x:28,y:11,r:2.2}]},
+  galaxyzflip6:{w:38,h:46,plate:'none',lenses:[{x:10,y:11,r:6.0},{x:10,y:31,r:6.0}],flash:[{x:28,y:11,r:2.2}]},
+
+  redminote12:{w:43,h:53,plate:'rounded',lenses:[{x:12,y:12,r:7.1},{x:12,y:34,r:6.2},{x:31,y:34,r:3.5}],flash:[{x:31,y:12,r:2.4}]},
+  redminote13:{w:45,h:55,plate:'rounded',lenses:[{x:12,y:12,r:7.5},{x:12,y:35,r:7.0},{x:33,y:12,r:3.4}],flash:[{x:33,y:35,r:2.3}]},
+  redminote14pro:{w:48,h:51,plate:'rounded',lenses:[{x:13,y:13,r:7.0},{x:35,y:13,r:6.0},{x:13,y:36,r:6.0}],flash:[{x:35,y:36,r:2.4}]},
+  redmi13c:{w:43,h:47,plate:'rounded',lenses:[{x:12,y:12,r:6.3},{x:31,y:12,r:5.5},{x:12,y:32,r:5.0}],flash:[{x:31,y:32,r:2.1}]},
+  pocox6:{w:55,h:37,plate:'wide',lenses:[{x:12,y:12,r:7.0},{x:34,y:12,r:6.2}],flash:[{x:12,y:29,r:2.2}]},
+  pocox7:{w:48,h:52,plate:'rounded',lenses:[{x:13,y:13,r:7.1},{x:13,y:36,r:6.0},{x:34,y:13,r:3.8}],flash:[{x:34,y:36,r:2.2}]},
+  xiaomi13:{w:43,h:45,plate:'rounded',lenses:[{x:12,y:12,r:6.2},{x:12,y:33,r:6.2},{x:32,y:12,r:5.0}],flash:[{x:32,y:33,r:2.1}]},
+  xiaomi14:{w:44,h:47,plate:'rounded',lenses:[{x:12,y:12,r:6.5},{x:12,y:34,r:6.5},{x:33,y:12,r:5.2}],flash:[{x:33,y:34,r:2.2}]},
+  xiaomi14ultra:{w:53,h:53,plate:'circle',lenses:[{x:16,y:16,r:7.2},{x:37,y:16,r:7.2},{x:16,y:37,r:7.2},{x:37,y:37,r:7.2}],flash:[{x:47,y:5,r:2.1}]},
+
+  motog54:{w:39,h:49,plate:'rounded',lenses:[{x:12,y:12,r:6.7},{x:12,y:33,r:6.2}],flash:[{x:29,y:12,r:2.2}]},
+  motog84:{w:40,h:49,plate:'rounded',lenses:[{x:12,y:12,r:7.0},{x:12,y:33,r:6.5}],flash:[{x:29,y:12,r:2.2}]},
+  motog85:{w:40,h:52,plate:'rounded',lenses:[{x:12,y:12,r:7.0},{x:12,y:34,r:6.2}],flash:[{x:29,y:12,r:2.2}]},
+  edge40:{w:43,h:47,plate:'rounded',lenses:[{x:13,y:13,r:8.0},{x:13,y:35,r:6.2}],flash:[{x:33,y:13,r:2.2}]},
+  edge50:{w:43,h:51,plate:'rounded',lenses:[{x:13,y:13,r:7.2},{x:13,y:35,r:6.2},{x:33,y:13,r:4.4}],flash:[{x:33,y:35,r:2.2}]},
+  edge50pro:{w:47,h:52,plate:'rounded',lenses:[{x:13,y:13,r:7.4},{x:13,y:36,r:6.4},{x:35,y:13,r:5.0}],flash:[{x:35,y:36,r:2.3}]},
+
+  p30:{w:36,h:61,plate:'rounded',lenses:[{x:12,y:10,r:5.6},{x:12,y:29,r:5.6},{x:12,y:48,r:5.6}],flash:[{x:27,y:10,r:2.2}]},
+  p40:{w:43,h:61,plate:'rounded',lenses:[{x:12,y:11,r:6.0},{x:12,y:30,r:6.0},{x:12,y:49,r:6.0},{x:31,y:11,r:3.3}],flash:[{x:31,y:49,r:2.2}]},
+  p50pro:{w:49,h:54,plate:'rounded',lenses:[{x:15,y:16,r:9.0},{x:15,y:39,r:8.0},{x:36,y:16,r:5.0}],flash:[{x:36,y:39,r:2.3}]},
+  p60pro:{w:43,h:59,plate:'rounded',lenses:[{x:13,y:12,r:6.0},{x:13,y:31,r:8.0},{x:13,y:50,r:6.0}],flash:[{x:31,y:12,r:2.3}]},
+  pura70:{w:47,h:49,plate:'rounded',lenses:[{x:13,y:13,r:6.8},{x:34,y:13,r:6.8},{x:23,y:34,r:7.0}],flash:[{x:36,y:37,r:2.2}]},
+  nova12:{w:38,h:55,plate:'rounded',lenses:[{x:12,y:11,r:6.2},{x:12,y:31,r:6.2},{x:12,y:48,r:4.0}],flash:[{x:28,y:11,r:2.0}]}
+ };
+ function drawProfileCamera(x,y,s,pf){
+  var ax=x+4*s,ay=y+4*s;
+  if(pf.plate&&pf.plate!=='none'){
+   var fill='#cbd1da',stroke='#aab2be',mw=pf.w*s,mh=pf.h*s;
+   if(pf.plate==='circle'){
+    ctx.beginPath();ctx.arc(ax+mw/2,ay+mh/2,Math.min(mw,mh)*.49,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=Math.max(1,s*.5);ctx.stroke();
+    ctx.beginPath();ctx.arc(ax+mw/2,ay+mh/2,Math.min(mw,mh)*.43,0,Math.PI*2);ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=Math.max(1,s*.35);ctx.stroke();
+   }else{
+    var radius=pf.plate==='wide'?5:8;
+    rounded(ax,ay,mw,mh,radius*s,fill,stroke,Math.max(1,s*.45));
+    if(pf.plate==='wide')rounded(ax+s,ay+s,mw-2*s,mh-2*s,4*s,'#303640','rgba(255,255,255,.2)',Math.max(1,s*.25));
+   }
+  }
+  (pf.lenses||[]).forEach(function(l){drawLens(ax+l.x*s,ay+l.y*s,l.r*s);});
+  (pf.flash||[]).forEach(function(f){
+   ctx.save();ctx.fillStyle='#fff0cf';ctx.beginPath();ctx.arc(ax+f.x*s,ay+f.y*s,Math.max(1.5,f.r*s),0,Math.PI*2);ctx.fill();ctx.strokeStyle='rgba(160,145,112,.65)';ctx.lineWidth=Math.max(.7,s*.25);ctx.stroke();ctx.restore();
+  });
+  if(pf.plate==='wide'){
+   ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='600 '+Math.max(4,3.2*s)+'px Arial';ctx.textAlign='right';ctx.fillText('POCO',ax+pf.w*s-3*s,ay+pf.h*s-4*s);
+  }
+ }
+ function drawCamera(x,y,s,w,type,modelName){
+  var exact=modelCameraProfiles[normalizeText(modelName||'')];
+  if(exact){drawProfileCamera(x,y,s,exact);return;}
   var p=function(n){return n*s;},ax=x+p(4),ay=y+p(4);
   function plate(wi,he){rounded(ax,ay,p(wi),p(he),p(8),'#cbd1da','#aab2be',Math.max(1,p(.4)));}
   if(type==='single'||type==='air-single'){plate(32,33);drawLens(ax+p(15),ay+p(15),p(7));}
@@ -70,7 +134,7 @@ function startDesigner(){
   }
   ctx.restore();
   rounded(bx,by,bw,bh,rad,null,'rgba(255,255,255,.75)',2);
-  drawCamera(bx,by,scale,bw,selected.camera);
+  drawCamera(bx,by,scale,bw,selected.camera,selected.name);
   ctx.fillStyle='rgba(20,25,33,.55)';ctx.font='600 14px Arial';ctx.textAlign='center';ctx.fillText(selected.name,W/2,H-24);
   canvas.setAttribute('data-selected-model',selected.name);canvas.setAttribute('data-camera-profile',selected.camera);canvas.setAttribute('data-drawn','1');
  }
