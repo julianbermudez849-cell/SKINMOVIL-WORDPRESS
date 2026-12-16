@@ -9,7 +9,7 @@ function startDesigner(){
  var file=$('smc-file'),ctx=canvas&&canvas.getContext?canvas.getContext('2d'):null;
  if(!brand||!search||!list||!canvas||!ctx) return false;
  root.setAttribute('data-smc-ready-v2','1');
- var selected=null,photo=null,zoom=1,panX=0,panY=0,dragging=false,lastX=0,lastY=0;
+ var selected=null,photo=null,sourceFile=null,zoom=1,panX=0,panY=0,dragging=false,lastX=0,lastY=0;
  function say(msg){var el=$('smc-status');if(el)el.textContent=msg;}
  function rounded(x,y,w,h,r,fill,stroke,lw){
   r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
@@ -130,7 +130,7 @@ function startDesigner(){
   reader.onerror=function(){say('No se pudo leer la fotografía. Intenta de nuevo.');};
   reader.onload=function(){
    var img=new Image();img.onload=function(){
-    photo=img;zoom=1;panX=0;panY=0;$('smc-zoom').value=100;$('smc-zoom-value').textContent='100%';
+    photo=img;sourceFile=f;zoom=1;panX=0;panY=0;$('smc-zoom').value=100;$('smc-zoom-value').textContent='100%';
     $('smc-file-name').textContent=f.name;$('smc-empty').hidden=true;draw();
     say('Fotografía visible en la carcasa. Arrástrala para ajustar el encuadre.');
    };img.onerror=function(){say('No se pudo visualizar la imagen. Prueba con JPG o PNG.');};img.src=reader.result;
@@ -144,12 +144,49 @@ function startDesigner(){
  function exportPng(){if(!photo){say('Primero selecciona una fotografía.');return null;}draw();try{return canvas.toDataURL('image/png');}catch(e){say('No se pudo preparar el PNG.');return null;}}
  function download(data){var a=document.createElement('a');a.href=data;a.download='diseno-funda-'+normalizeText(selected.name)+'.png';root.appendChild(a);a.click();a.remove();}
  $('smc-download').addEventListener('click',function(){var data=exportPng();if(data){download(data);say('Diseño descargado.');}});
+ function dataUrlAsFile(data,name){
+  var parts=data.split(','),mime=(parts[0].match(/:(.*?);/)||[])[1]||'image/png';
+  var binary=atob(parts[1]),bytes=new Uint8Array(binary.length);
+  for(var i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  return new File([bytes],name,{type:mime});
+ }
+ function downloadOriginal(file){
+  if(!file||!window.URL||!URL.createObjectURL)return;
+  var objectUrl=URL.createObjectURL(file),a=document.createElement('a');
+  a.href=objectUrl;a.download=file.name||'fotografia-original.jpg';a.style.display='none';
+  root.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(objectUrl);},10000);
+ }
  $('smc-whatsapp').addEventListener('click',function(e){
-  e.preventDefault();var note='Hola, SKIN MÓVIL. Quiero cotizar una funda personalizada para '+(selected?selected.name:'mi teléfono')+'.';
-  var data=photo?exportPng():null;if(data){download(data);note+=' Descargué el diseño PNG y lo adjuntaré en este chat.';}
-  note+=' ¿Me confirman disponibilidad y compatibilidad?';
-  window.open('https://wa.me/573052006262?text='+encodeURIComponent(note),'_blank','noopener');
-  say(data?'Se abrió WhatsApp. Adjunta el PNG descargado.':'Se abrió WhatsApp para cotizar.');
+  e.preventDefault();
+  var modelName=selected?selected.name:'modelo por confirmar';
+  var note='Hola, SKIN MÓVIL. Quiero cotizar una funda personalizada para este dispositivo: '+modelName+'. Te comparto la vista previa de cómo quedaría la carátula y también la fotografía original utilizada. ¿Me confirman disponibilidad y compatibilidad?';
+  var data=photo?exportPng():null;
+  var chatUrl='https://wa.me/573052006262?text='+encodeURIComponent(note);
+  if(data&&sourceFile&&typeof File!=='undefined'&&navigator.share&&navigator.canShare){
+   try{
+    var previewFile=dataUrlAsFile(data,'vista-previa-funda-'+normalizeText(modelName)+'.png');
+    var filesToShare=[previewFile,sourceFile];
+    if(navigator.canShare({files:filesToShare})){
+     say('Selecciona WhatsApp en el menú de compartir y envía las dos imágenes al chat de SKIN MÓVIL (+57 305 200 6262).');
+     navigator.share({title:'Funda personalizada - '+modelName,text:note,files:filesToShare}).then(function(){
+      say('Se compartieron las imágenes. Modelo: '+modelName+'.');
+     }).catch(function(err){
+      if(err&&err.name==='AbortError'){say('Se canceló el envío. No se enviaron las imágenes.');return;}
+      say('No fue posible compartir los dos archivos desde este navegador. Abriendo el chat para adjuntarlos manualmente.');
+      window.open(chatUrl,'_blank','noopener');
+      download(data);downloadOriginal(sourceFile);
+     });
+     return;
+    }
+   }catch(err){}
+  }
+  window.open(chatUrl,'_blank','noopener');
+  if(data)download(data);
+  if(sourceFile)downloadOriginal(sourceFile);
+  say(data&&sourceFile
+   ?'Se abrió el chat de SKIN MÓVIL (+57 305 200 6262). Adjunta los dos archivos descargados: la vista previa y la fotografía original. Modelo: '+modelName+'.'
+   :'Se abrió el chat de SKIN MÓVIL (+57 305 200 6262). Modelo: '+modelName+'. Selecciona una fotografía para poder adjuntar las dos imágenes.');
  });
  renderModels(true);
  var defaultPhone=(models.Apple||[]).find(function(m){return m[0]==='iPhone 14 Pro';});
