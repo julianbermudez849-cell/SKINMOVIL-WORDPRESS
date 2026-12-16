@@ -148,7 +148,7 @@ function startDesigner(){
   reader.onload=function(){
    var img=new Image();img.onload=function(){
     photo=img;zoom=1;panX=0;panY=0;$('smc-zoom').value=100;$('smc-zoom-value').textContent='100%';
-    $('smc-file-name').textContent=f.name;$('smc-empty').hidden=true;$('smc-static-case').hidden=true;draw();
+    $('smc-file-name').textContent=f.name;$('smc-empty').hidden=true;draw();
     say('Fotografía visible en la carcasa. Arrástrala para ajustar el encuadre.');
    };img.onerror=function(){say('No se pudo visualizar la imagen. Prueba con JPG o PNG.');};img.src=reader.result;
   };reader.readAsDataURL(f);
