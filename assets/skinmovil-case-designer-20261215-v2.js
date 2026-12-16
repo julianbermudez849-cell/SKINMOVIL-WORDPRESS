@@ -22,8 +22,9 @@ function startDesigner(){
  var modelCameraProfiles={
  /* Disposición basada en el plano dimensional trasero de Apple: placa horizontal,
     dos lentes a la izquierda, tercera lente centrada y flash/sensores a la derecha. */
- iphone18pro:{w:39.1,h:55.53,plate:'rounded',lenses:[{x:9.5,y:14.37,r:8.29},{x:9.5,y:33.61,r:8.29},{x:24,y:23.99,r:8.29}],flash:[{x:33,y:13.82,r:3.45}],details:[{x:33,y:23.99,r:0.58,color:'#4b5360'},{x:33,y:34.16,r:3.45,color:'#4d5662'}]},
- iphone18promax:{w:39.1,h:55.53,plate:'rounded',lenses:[{x:9.5,y:14.37,r:8.29},{x:9.5,y:33.61,r:8.29},{x:24,y:23.99,r:8.29}],flash:[{x:33,y:13.82,r:3.45}],details:[{x:33,y:23.99,r:0.58,color:'#4b5360'},{x:33,y:34.16,r:3.45,color:'#4d5662'}]}
+ iphone18:{w:42,h:52,plate:'pill',lenses:[{x:14,y:14,r:7.2},{x:14,y:38,r:7.2}],flash:[{x:32,y:14,r:3.1}],details:[{x:32,y:27,r:1.0,color:'#4b5360'}]},
+ iphone18pro:{w:55.53,h:39.1,plate:'rounded',lenses:[{x:14.37,y:14.37,r:8.29},{x:14.37,y:33.61,r:8.29},{x:32.49,y:23.99,r:8.29}],flash:[{x:48,y:13.82,r:3.45}],details:[{x:48,y:23.99,r:0.58,color:'#4b5360'},{x:48,y:34.16,r:3.45,color:'#4d5662'}]},
+ iphone18promax:{w:55.53,h:39.1,plate:'rounded',lenses:[{x:14.37,y:14.37,r:8.29},{x:14.37,y:33.61,r:8.29},{x:32.49,y:23.99,r:8.29}],flash:[{x:48,y:13.82,r:3.45}],details:[{x:48,y:23.99,r:0.58,color:'#4b5360'},{x:48,y:34.16,r:3.45,color:'#4d5662'}]}
  };
  function drawProfileCamera(x,y,s,pf){
   var ax=x+4*s,ay=y+4*s;
@@ -33,7 +34,7 @@ function startDesigner(){
     ctx.beginPath();ctx.arc(ax+mw/2,ay+mh/2,Math.min(mw,mh)*.49,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=Math.max(1,s*.5);ctx.stroke();
     ctx.beginPath();ctx.arc(ax+mw/2,ay+mh/2,Math.min(mw,mh)*.43,0,Math.PI*2);ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=Math.max(1,s*.35);ctx.stroke();
    }else{
-    var radius=pf.plate==='wide'?5:8;
+    var radius=pf.plate==='pill'?Math.min(mw,mh)/2:(pf.plate==='wide'?5:8);
     rounded(ax,ay,mw,mh,radius*s,fill,stroke,Math.max(1,s*.45));
     if(pf.plate==='wide')rounded(ax+s,ay+s,mw-2*s,mh-2*s,4*s,'#303640','rgba(255,255,255,.2)',Math.max(1,s*.25));
    }
